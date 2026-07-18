@@ -1,5 +1,17 @@
 .dashboard-title {
-    @apply text-3xl  mb-4;
+    @apply text-3xl mb-4;
+}
+
+.card {
+    @apply bg-white border border-[#bdbdbd] rounded-md overflow-hidden;
+
+    .card-header {
+        @apply px-4 py-3 bg-[#f7f7f7];
+    }
+
+    .card-body {
+        @apply p-4 h-64;
+    }
 }
 
 .table-wrapper {

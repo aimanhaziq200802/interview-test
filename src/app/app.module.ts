@@ -1,10 +1,12 @@
-import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-
-import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HttpClientModule } from '@angular/common/http';
+import { AppRoutingModule } from './app-routing.module';
+import { BrowserModule } from '@angular/platform-browser';
+import { Chart, registerables } from 'chart.js';
 import { HTTP_INTERCEPTORS_PROVIDERS } from './core/services/http-interceptors/http-interceptors';
+import { HttpClientModule } from '@angular/common/http';
+import { NgModule } from '@angular/core';
+
+Chart.register(...registerables);
 
 @NgModule({
     declarations: [AppComponent],
