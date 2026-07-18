@@ -15,10 +15,10 @@
 }
 
 .table-wrapper {
-    @apply border border-[#bdbdbd] overflow-hidden;
+    @apply border border-[#bdbdbd] overflow-hidden overflow-x-auto;
 
     .table {
-        @apply w-full text-sm text-left  border border-[#bdbdbd] rounded-md overflow-hidden border-collapse;
+        @apply w-full min-w-[35rem] text-sm text-left  border border-[#bdbdbd] rounded-md overflow-hidden border-collapse;
 
         thead {
             @apply bg-[#f5f5f5];
