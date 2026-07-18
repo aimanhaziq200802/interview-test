@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { DashboardService } from '../services/dashboard.service';
-import { ChartItem, TableItem } from '../models/dashboard.model';
+import { ChartItem, Dashboard, TableItem } from '../models/dashboard.model';
+import { finalize } from 'rxjs';
 
 @Component({
     selector: 'app-dashboard',
@@ -8,19 +9,25 @@ import { ChartItem, TableItem } from '../models/dashboard.model';
     styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
-    chartDonut: ChartItem[] = [];
-    chartBar: ChartItem[] = [];
-    tableUsers: TableItem[] = [];
+    isLoading = false;
+    dashboardData!: Dashboard;
 
     constructor(private dashboardService: DashboardService) {}
 
     ngOnInit(): void {
-        this.dashboardService.getDashboard().subscribe({
-            next: (res) => {
-                this.chartDonut = res.chartDonut;
-                this.chartBar = res.chartBar;
-                this.tableUsers = res.tableUsers;
-            },
-        });
+        this.getDashboard();
+    }
+
+    private getDashboard(): void {
+        this.isLoading = true;
+
+        this.dashboardService
+            .getDashboard()
+            .pipe(finalize(() => (this.isLoading = false)))
+            .subscribe({
+                next: (res) => {
+                    this.dashboardData = res;
+                },
+            });
     }
 }
