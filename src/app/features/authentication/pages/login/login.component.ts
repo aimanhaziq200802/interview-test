@@ -4,6 +4,7 @@ import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { LoginModel } from '../../models/authentication.model';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { StorageService } from 'src/app/core/services/storage.service';
 
 @Component({
     selector: 'app-login',
@@ -21,6 +22,7 @@ export class LoginComponent {
         private authService: AuthService,
         private formBuilder: NonNullableFormBuilder,
         private router: Router,
+        private storageService: StorageService,
     ) {}
 
     onSubmit(): void {
@@ -40,8 +42,9 @@ export class LoginComponent {
             .login(payload)
             .pipe(finalize(() => (this.isLoading = false)))
             .subscribe({
-                next: () => {
+                next: (res) => {
                     this.loginForm.reset();
+                    this.storageService.setFromLogin(res);
                     this.router.navigate(['dashboard']);
                 },
                 error: () => {
