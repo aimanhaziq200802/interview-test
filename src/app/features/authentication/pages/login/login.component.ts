@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { AuthService } from '../../services/authencation.service';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { LoginModel } from '../../models/authentication.model';
+import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
 
 @Component({
     selector: 'app-login',
@@ -9,6 +11,7 @@ import { LoginModel } from '../../models/authentication.model';
     styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent {
+    isLoading = false;
     loginForm = this.formBuilder.group({
         username: ['', Validators.required],
         password: ['', Validators.required],
@@ -17,6 +20,7 @@ export class LoginComponent {
     constructor(
         private authService: AuthService,
         private formBuilder: NonNullableFormBuilder,
+        private router: Router,
     ) {}
 
     onSubmit(): void {
@@ -30,13 +34,19 @@ export class LoginComponent {
             password: this.loginForm.value.password!,
         };
 
-        this.authService.login(payload).subscribe({
-            next: () => {
-                this.loginForm.reset();
-            },
-            error: () => {
-                alert('Invalid username or password');
-            },
-        });
+        this.isLoading = true;
+
+        this.authService
+            .login(payload)
+            .pipe(finalize(() => (this.isLoading = false)))
+            .subscribe({
+                next: () => {
+                    this.loginForm.reset();
+                    this.router.navigate(['dashboard']);
+                },
+                error: () => {
+                    alert('Invalid username or password');
+                },
+            });
     }
 }
