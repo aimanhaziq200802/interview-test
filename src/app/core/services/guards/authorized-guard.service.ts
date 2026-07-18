@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Router, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
+import { Router, UrlTree } from '@angular/router';
 import { StorageService } from '../storage.service';
 
 @Injectable({

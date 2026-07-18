@@ -1,9 +1,6 @@
+import { catchError, Observable, throwError } from 'rxjs';
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
-import { BehaviorSubject, catchError, filter, Observable, switchMap, take, throwError } from 'rxjs';
-
-import { StorageService } from '../../services/storage.service';
 
 @Injectable()
 export class HttpResponseIntrceptor implements HttpInterceptor {

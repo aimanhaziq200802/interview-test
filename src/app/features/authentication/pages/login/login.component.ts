@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
 import { AuthService } from '../../services/authencation.service';
-import { NonNullableFormBuilder, Validators } from '@angular/forms';
-import { LoginModel } from '../../models/authentication.model';
-import { Router } from '@angular/router';
+import { Component } from '@angular/core';
 import { finalize } from 'rxjs';
+import { LoginModel } from '../../models/authentication.model';
+import { NonNullableFormBuilder, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { StorageService } from 'src/app/core/services/storage.service';
 
 @Component({

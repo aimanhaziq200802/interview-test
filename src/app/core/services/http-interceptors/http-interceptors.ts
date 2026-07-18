@@ -1,5 +1,5 @@
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AccessTokenInterceptor } from './access-token.interceptors';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { HttpResponseIntrceptor } from './http-response.interceptor';
 
 export const HTTP_INTERCEPTORS_PROVIDERS = [

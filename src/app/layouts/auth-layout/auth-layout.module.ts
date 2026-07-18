@@ -1,8 +1,8 @@
-import { NgModule } from '@angular/core';
-import { AuthLayoutComponent } from './auth-layout.component';
-import { RouterModule, RouterOutlet } from '@angular/router';
 import { AUTH_LAYOUT_ROUTES } from './auth-layout.routing';
 import { AuthenticationModule } from 'src/app/features/authentication/authentication.module';
+import { AuthLayoutComponent } from './auth-layout.component';
+import { NgModule } from '@angular/core';
+import { RouterModule, RouterOutlet } from '@angular/router';
 
 @NgModule({
     declarations: [AuthLayoutComponent],

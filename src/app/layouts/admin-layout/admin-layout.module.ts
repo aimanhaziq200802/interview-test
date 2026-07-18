@@ -1,8 +1,8 @@
-import { NgModule } from '@angular/core';
+import { ADMIN_LAYOUT_ROUTES } from './admin-layout.routing';
 import { AdminLayoutComponent } from './admin-layout.component';
 import { DashboardModule } from 'src/app/features/dashboard/dashboard.module';
+import { NgModule } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
-import { ADMIN_LAYOUT_ROUTES } from './admin-layout.routing';
 
 @NgModule({
     declarations: [AdminLayoutComponent],
