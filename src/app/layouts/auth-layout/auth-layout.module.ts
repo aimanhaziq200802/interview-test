@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { AuthLayoutComponent } from './auth-layout.component';
-import { AppRoutingModule } from 'src/app/app-routing.module';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { AUTH_LAYOUT_ROUTES } from './auth-layout.routing';
 import { AuthenticationModule } from 'src/app/features/authentication/authentication.module';
