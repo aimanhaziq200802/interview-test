@@ -1,7 +1,5 @@
 # Angular Dashboard Interview Test
 
-![AEM Enersol](http://i0.wp.com/aemenersol.com/wp-content/uploads/2015/12/Logo-AEM-for-MegaProject-Final.png?fit=290%2C129)
-
 A dashboard application built using Angular 14 as part of the AEM Enersol technical assessment.
 
 The application consists of two main modules:
@@ -279,3 +277,9 @@ Authorization Header
 - Dashboard routes are protected using Angular Route Guards.
 - API calls requiring authentication automatically include the Bearer Token.
 - Responsive UI is implemented for different screen sizes.
+
+---
+
+## Demo
+
+![Alt Text](./src/assets/interview-q1.gif)
